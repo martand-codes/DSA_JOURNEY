@@ -51,3 +51,45 @@ void BFS () {
         }
     }
 }
+
+
+// Vector BFS
+
+int shortestPathBFS(int n, vector<vector<int>>& adj, int start, int target) {
+    // 1. Setup Queue storing {current_node, steps_taken}
+    queue<pair<int, int>> q;
+    q.push({start, 0});
+
+    // 2. Setup Visited array so we never visit the same node twice
+    vector<bool> visited(n, false);
+    visited[start] = true; // ALWAYS mark visited right when you push!
+
+    // 3. Main BFS Loop
+    while (!q.empty()) {
+        // Grab the front element (oldest in queue)
+        pair<int, int> current = q.front();
+        q.pop();
+
+        int u = current.first;      // current node
+        int steps = current.second; // how many steps to reach u
+
+        // Check if we reached our goal
+        if (u == target) {
+            return steps;
+        }
+
+        // 4. Explore all neighbors of u
+        for (int i = 0; i < adj[u].size(); i++) {
+            int v = adj[u][i];
+
+            // If neighbor hasn't been visited yet, mark it and push it
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push({v, steps + 1});
+            }
+        }
+    }
+
+    // Target was never reached
+    return -1;
+}
