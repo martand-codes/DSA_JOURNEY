@@ -30,7 +30,7 @@ void topologicalSort() {
     stack<int> s;
 
     for(int i = 0; i < V; i++) {
-        if(!visited[V]) {
+        if(!visited[i]) {
             topologicalSortHelper(i, visited, s);
         }
     }

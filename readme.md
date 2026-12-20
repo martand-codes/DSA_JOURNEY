@@ -22,9 +22,9 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Queue | 1 |
 | Binary Trees | 20 |
 | Binary Search Trees | 7 |
-| Heap | 2 |
+| Heap | 3 |
 | Prefix Sum | 2 |
-| Graphs | 35 |
+| Graphs | 37 |
 | Bit Manipulation | 11 |
 | Arrays | 16 |
 | Intervals | 7 |
