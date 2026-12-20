@@ -100,25 +100,42 @@ Complexity Variables:
 ------------------------------------------------------------
 */
 
-void find (int  x) {
-    
-    if(par[x] == x) {
-        return x;
+class DSU {
+public:
+    vector<int> par;
+    vector<int> rank;
+
+    DSU(int n) {
+        par.resize(n);
+        rank.resize(n, 0);
+        for (int i = 0; i < n; i++) {
+            par[i] = i; // Initially, every node is its own parent
+        }
     }
-    return par[x] = find(par[x]); // Path Compression
 
-}
-
-void unionByRank (int a, int b) {
-    int parA = find(a);
-    int parB = fin(b);
-
-    if(rank[parA] == rank[parB]) {
-        par[parB] = par[A];
-        rank[parA]++; 
-    } else if(rank[parA] > rank[parB]) {
-        par[parB] = parA;
-    } else {
-        par[parA] = parB;
+    int find(int x) {
+        if (par[x] == x) {
+            return x;
+        }
+        return par[x] = find(par[x]); // Path Compression
     }
-}
+
+    void unionByRank(int a, int b) {
+        int parA = find(a);
+        int parB = find(b);
+
+        // Crucial check: if already in the same set, do nothing!
+        if (parA == parB) {
+            return;
+        }
+
+        if (rank[parA] == rank[parB]) {
+            par[parB] = parA;
+            rank[parA]++;
+        } else if (rank[parA] > rank[parB]) {
+            par[parB] = parA;
+        } else {
+            par[parA] = parB;
+        }
+    }
+};
