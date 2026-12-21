@@ -28,5 +28,5 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Bit Manipulation | 11 |
 | Arrays | 16 |
 | Intervals | 7 |
-| Binary Search | 10 |
+| Binary Search | 14 |
 | SQL | 29 | 
