@@ -52,3 +52,44 @@ public:
         return dp[n];
     }
 };
+
+
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> dp(n, 1); // longest increasing subsequence ending at index i
+        int ans = 1;
+
+        for (int i = 1; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i]) {
+                    dp[i] = max(dp[i], dp[j] + 1);
+                }
+            }
+            ans = max(ans, dp[i]);
+        }
+
+        return ans;
+    }
+};
+
+// Binary Search
+
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        vector<int> tails; // tails[k] = smallest ending value of an increasing subseq of length k+1
+
+        for (int x : nums) {
+            auto it = lower_bound(tails.begin(), tails.end(), x);
+            if (it == tails.end()) {
+                tails.push_back(x); // extends the longest subsequence
+            } else {
+                *it = x;            // replace to keep a smaller tail for future elements
+            }
+        }
+
+        return tails.size();
+    }
+};
