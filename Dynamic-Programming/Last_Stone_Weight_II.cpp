@@ -54,3 +54,46 @@ public:
         return 0;
     }
 };
+
+
+// 2D
+
+class Solution {
+public:
+    int lastStoneWeightII(vector<int>& stones) {
+        int n = stones.size();
+        int totalSum = 0;
+        for (int s : stones) {
+            totalSum += s;
+        }
+
+        int target = totalSum / 2;
+        // dp[i][j] = can we make sum j using the first i stones?
+        vector<vector<bool>> dp(n + 1, vector<bool>(target + 1, false));
+
+        for (int i = 0; i <= n; i++) {
+            dp[i][0] = true;
+        }
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= target; j++) {
+                if (stones[i - 1] <= j) {
+                    dp[i][j] = dp[i - 1][j] || dp[i - 1][j - stones[i - 1]];
+                } else {
+                    dp[i][j] = dp[i - 1][j];
+                }
+            }
+        }
+
+        // Find the largest reachable sum j <= target
+        int bestPile = 0;
+        for (int j = target; j >= 0; j--) {
+            if (dp[n][j]) {
+                bestPile = j;
+                break;
+            }
+        }
+
+        return totalSum - 2 * bestPile;
+    }
+};
