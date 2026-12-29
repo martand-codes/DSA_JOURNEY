@@ -29,4 +29,5 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Arrays | 16 |
 | Intervals | 7 |
 | Binary Search | 14 |
-| SQL | 29 | 
+| SQL | 29 |
+| Priority Queue | 1 |
