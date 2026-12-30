@@ -23,53 +23,55 @@ The intersection of the two reachable sets is the result.
 class Solution {
 public:
     vector<vector<int>> pacificAtlantic(vector<vector<int>>& heights) {
+        if (heights.empty() || heights[0].empty()) {
+            return {};
+        }
         int r = heights.size();
         int c = heights[0].size();
 
-        vector<vector<bool>> pacifica(r, vector<bool>(c, false));
-        vector<vector<bool>> atlantica(r, vector<bool>(c, false));
+        vector<vector<bool>>pacific(r, vector<bool>(c, false));
+        vector<vector<bool>>atlantic(r, vector<bool>(c, false));
 
         for(int i = 0; i < r; i++) {
-            dfsHelper(i, 0, heights[i][0], heights, pacifica);
-            dfsHelper(i, c - 1, heights[i][c-1], heights, atlantica);
+            DFSHelper(i, 0, heights[i][0], heights, pacific);
+            DFSHelper(i, c - 1, heights[i][c - 1], heights, atlantic);
         }
+
         for(int j = 0; j < c; j++) {
-            dfsHelper(0, j, heights[0][j], heights, pacifica);
-            dfsHelper(r - 1, j, heights[r-1][j], heights, atlantica);
+            DFSHelper(0, j, heights[0][j], heights, pacific);
+            DFSHelper(r - 1, j, heights[r - 1][j], heights, atlantic);
         }
 
         vector<vector<int>> results;
         for(int i = 0; i < r; i++) {
-            for(int j = 0; j < c; j++){
-                if(pacifica[i][j] && atlantica[i][j]) {
+            for(int j = 0; j < c; j++) {
+                if(pacific[i][j] && atlantic[i][j]){
                     results.push_back({i, j});
                 }
             }
         }
         return results;
-
+        
     }
-    void dfsHelper(int row, int column, int previousHeight, vector<vector<int>>& heights, vector<vector<bool>>& visited) {
+    void DFSHelper(int row, int column, int previousHeight, vector<vector<int>>& heights, vector<vector<bool>>& visited) {
         int r = heights.size();
         int c = heights[0].size();
-        
-        
 
-        if(row < 0 || column < 0 || row >= r || column >= c) {
+        // Base Cases
+        if(row < 0 || row >= r || column < 0 || column >= c) {
+            return;
+        }
+        if(heights[row][column] < previousHeight) {
             return;
         }
         if(visited[row][column]) {
             return;
         }
-        if (heights[row][column] < previousHeight) {
-            return;
-        }
-        // Visiting the Source
         visited[row][column] = true;
 
-        dfsHelper(row + 1, column, heights[row][column], heights, visited);
-        dfsHelper(row - 1, column, heights[row][column], heights, visited);
-        dfsHelper(row, column + 1, heights[row][column], heights, visited);
-        dfsHelper(row, column - 1, heights[row][column], heights, visited);
+        DFSHelper(row + 1, column, heights[row][column], heights, visited);
+        DFSHelper(row - 1, column, heights[row][column], heights, visited);
+        DFSHelper(row, column + 1, heights[row][column], heights, visited);
+        DFSHelper(row, column - 1, heights[row][column], heights, visited);
     }
 };
