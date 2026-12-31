@@ -13,7 +13,7 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Sliding Window | 12 |
 | Trie | 5 |
 | Greedy | 23 |
-| Maths | 6 |
+| Maths | 7 |
 | Strings | 8 |
 | Sorting | 2 |
 | Backtracking | 21 |
