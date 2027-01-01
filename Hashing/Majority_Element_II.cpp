@@ -30,21 +30,21 @@ without repeatedly scanning the array.
 
 class Solution {
 public:
-    vector<int> majorityElement(vector<int>& nums) {
-        unordered_map <int, int> counter;
+    vector<int> majorityElementTwo(vector<int>& nums) {
+        unordered_map<int, int> table;
         int n = nums.size();
+        for(int i = 0; i < n; i++) {
+            table[nums[i]]++;
+        }
         vector<int> result;
-        for(int num : nums) {
-            counter[num]++;
+        for(pair<int, int> checker : table){
+            int value = checker.first;
+            int frequency = checker.second;
+            if(frequency > n / 3){
+                result.push_back(value);
+            } 
         }
-        for(auto pair : counter) {
-            int number = pair.first;
-            int frequency = pair.second;
-            if(frequency > n / 3) {
-                result.push_back(number);
-            }
-        }
-        return result; 
+        return result;
     }
 };
 

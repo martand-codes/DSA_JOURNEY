@@ -12,7 +12,7 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Dynammic Programming | 41 |
 | Sliding Window | 12 |
 | Trie | 5 |
-| Greedy | 23 |
+| Greedy | 24 |
 | Maths | 18 |
 | Strings | 8 |
 | Sorting | 2 |

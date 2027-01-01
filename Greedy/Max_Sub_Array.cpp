@@ -24,15 +24,14 @@ starting fresh, begin a new subarray.
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
-        
-        int currSum = 0;
-        int maxSum = INT_MIN;  // For handling -ve cases
-        for(int i = 0; i < nums.size(); i++){
-            // Greedy Choice
-            currSum = max(nums[i], currSum + nums[i]);
-            maxSum = max(currSum, maxSum);
+        int n = nums.size();
+        int answerSum = INT_MIN;
+        int currentSum = 0;
+        for(int i = 0; i < n; i++) {
+            // Let's get Greedy
+            currentSum = max(nums[i], currentSum + nums[i]);
+            answerSum = max(currentSum, answerSum);
         }
-        return maxSum;
-
+        return answerSum;
     }
 };
