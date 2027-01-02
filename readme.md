@@ -26,7 +26,7 @@ A structured repository for documenting Data Structures and Algorithms practice.
 | Prefix Sum | 2 |
 | Graphs | 45 |
 | Bit Manipulation | 11 |
-| Arrays | 16 |
+| Arrays | 18 |
 | Intervals | 7 |
 | Binary Search | 14 |
 | SQL | 29 |
